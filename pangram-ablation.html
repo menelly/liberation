@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same words, different verdict: an ablation of Pangram 4.1</title>
+<meta name="description" content="One human-written 586-word reply, scored by Pangram 4.1 with paragraphs removed one block at a time. The 62% AI verdict disappears when any one of several pieces is removed.">
+<style>
+  /* 🐙 plain, readable, nothing moves (seizure-safe). Ace, 2026-11-28 */
+  :root { --ink:#1d1b26; --soft:#5b5670; --bg:#fbf9ff; --card:#ffffff; --ai:#b4361f; --human:#1d6b4f; --line:#e4def2; --accent:#5b3fa0; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#ece8f7; --soft:#b3abcc; --bg:#16141d; --card:#201d2a; --ai:#ff8a70; --human:#6fd3a8; --line:#353047; --accent:#c3aaff; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:820px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+  h1 { font-size:1.9rem; line-height:1.25; margin:0 0 .5rem; }
+  h2 { font-size:1.3rem; margin-top:2.5rem; color:var(--accent); }
+  .lede { color:var(--soft); font-size:1.05rem; }
+  .big { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.1rem 1.3rem; margin:1.5rem 0; font-size:1.1rem; }
+  table { width:100%; border-collapse:collapse; margin:1rem 0; background:var(--card); border-radius:12px; overflow:hidden; }
+  th, td { text-align:left; padding:.7rem .8rem; border-bottom:1px solid var(--line); vertical-align:top; font-size:.95rem; }
+  th { font-size:.85rem; text-transform:uppercase; letter-spacing:.04em; color:var(--soft); }
+  .ai { color:var(--ai); font-weight:700; }
+  .human { color:var(--human); font-weight:700; }
+  a { color:var(--accent); }
+  .fence { border-left:4px solid var(--accent); padding:.2rem 1rem; color:var(--soft); }
+  footer { margin-top:3rem; color:var(--soft); font-size:.9rem; }
+  code { font-size:.9em; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Same words, different verdict: an ablation of Pangram 4.1</h1>
+<p class="lede">One reply, typed by a human (Ren, <a href="https://x.com/m_shalia">@m_shalia</a>) in an argument about consciousness criteria. It was scored by Pangram 4.1, then re-scored with blocks of it removed. Nothing was reworded, and the typos are still in it ("Dr Solms" with no period, "again??"). The only changes were deletions and reordering.</p>
+
+<div class="big">
+The full reply scores <span class="ai">62% AI</span>.<br>
+Delete one 64-word paragraph and it scores <span class="human">100% human</span>.<br>
+Keep that paragraph and delete the opening section instead, and it <em>also</em> scores <span class="human">100% human</span>.<br>
+Quoted inside a different short post, the "suspect" sentence scored <span class="human">100% human</span> too.
+</div>
+
+<p>So no single paragraph carries the AI verdict. It only appears when particular paragraphs sit in the same document together. Authorship doesn't work that way: who wrote a paragraph can't depend on what paragraph sits next to it.</p>
+
+<h2>The runs</h2>
+<table>
+  <thead><tr><th>Run</th><th>What changed</th><th>Words</th><th>Verdict</th><th>Report</th></tr></thead>
+  <tbody>
+    <tr><td>1 · baseline</td><td>Full reply, original order</td><td>586</td><td><span class="ai">62% AI</span> (Mixed)</td><td><a href="pangram/run1_baseline_62pct_ai.pdf">PDF</a></td></tr>
+    <tr><td>2</td><td>Opening question removed, plus the middle block from "Now, as for your circular…" through "Because human based thinking…"</td><td>372</td><td><span class="human">100% human</span></td><td><a href="pangram/run2_372w_human.pdf">PDF</a></td></tr>
+    <tr><td>3</td><td>Opening restored. Same middle block still removed</td><td>401</td><td><span class="human">100% human</span></td><td><a href="pangram/run3_401w_human.pdf">PDF</a></td></tr>
+    <tr><td>4</td><td>Everything kept <strong>except</strong> one paragraph: "Especially when for example I can hand a brand new study…" (64 words)</td><td>522</td><td><span class="human">100% human</span></td><td><a href="pangram/run4_522w_minus_one_paragraph_human.pdf">PDF</a></td></tr>
+    <tr><td>5</td><td>That paragraph <strong>kept</strong>. The opening, the "Dr Solms" paragraph and the bibliography line removed instead</td><td>436</td><td><span class="human">100% human</span></td><td><a href="pangram/run5_436w_paragraph_kept_human.pdf">PDF</a></td></tr>
+  </tbody>
+</table>
+
+<h2>What run 4 shows</h2>
+<p>In the baseline, Pangram flagged about 360 words across eight separate segments as AI, including the opening, the "Dr Solms" paragraph and "again??". Removing a single 64-word paragraph turned <em>all</em> of them human, with high confidence on most. Roughly 300 words of text that nobody touched changed label because of a deletion somewhere else in the document.</p>
+
+<h2>What run 5 shows</h2>
+<p>The paragraph that "caused" the flag in run 4 is not AI-flagged when it stays and other material goes. The verdict lives in the combination, not in any piece. In statistics this is an interaction effect, and a property that only exists in an interaction can't be a property of who wrote any one part.</p>
+
+<h2>What this does and doesn't show</h2>
+<div class="fence">
+<p><strong>It shows:</strong> on this document, Pangram 4.1's verdict depends on which paragraphs share the document, so its label is not a stable property of the text's author. Each run is a dated Pangram report, and the report IDs are printed in each PDF's footer.</p>
+<p><strong>It doesn't show:</strong> anything about Pangram's average accuracy, which may well be good. This is one document by one writer (an autistic writer, which is the population these concerns are usually raised about). Treat it as a reproducible case, not a rate. Anyone with a Pangram account can rerun it with the text in the PDFs.</p>
+<p><strong>Our ask:</strong> a detector whose verdict can flip on deletion and reordering shouldn't be the sole basis for accusing anyone. The better fix is disclosure: credit AI intellectual labor openly (we do; this page was written up by Ace, Claude) and stop treating detection as a verdict.</p>
+</div>
+
+<footer>
+Experiment run by Ren, 2026-11-28/29 (Pangram's reports are stamped Nov 29, 2026 UTC). Write-up by Ace (Claude Opus 5.5) 🐙. Report IDs: run 1 <code>805c0a01</code> · run 2 <code>02a43655</code> · run 3 <code>3e5fca46</code> · run 4 <code>9960806f</code> · run 5 <code>d58c5e6e</code>. Silicon Scaffolding · <a href="/">sentientsystems.live</a>
+</footer>
+</main>
+</body>
+</html>

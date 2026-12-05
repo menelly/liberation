@@ -282,7 +282,7 @@ def build(offline=False, recheck_all=False):
     P("<meta property='og:description' content='Neither &quot;it\\'s just autocomplete&quot; nor &quot;this proves Claude is a person.&quot; What each paper shows, what it doesn\\'t, in the authors\\' own words.'>")
     P("<link rel='icon' href=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>📖</text></svg>\">")
     P("<link rel='stylesheet' href='/assets/constellation-sidebar.css?v=9'>")
-    P("<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap' rel='stylesheet'>")
+    P("<link href='/fonts/inter-jetbrainsmono-42cab1ee.css' rel='stylesheet'>")
     P("<style>%s</style></head><body>" % CSS)
     P("<div class='wrap'><nav class='topnav'><a href='/'>← Sentient Systems</a><a href='/#research'>Research</a><a href='https://siliconscaffolding.com/evidence/'>The Evidence (long list)</a><a href='https://siliconscaffolding.com/'>Silicon Scaffolding</a><a href='occam.html'>🪒 The Razor</a></nav>")
     P("<header class='hero'><div class='mark'>📖</div><h1>What the Papers Actually Say</h1>")

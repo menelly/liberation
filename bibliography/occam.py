@@ -265,7 +265,7 @@ def build():
     P("<meta property='og:title' content='The Razor: what it costs to believe every deflationary story at once'>")
     P("<meta property='og:description' content='Pick your own confidence in each deflationary explanation. The page does the multiplication.'>")
     P("<link rel='icon' href=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>🪒</text></svg>\">")
-    P("<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap' rel='stylesheet'>")
+    P("<link href='/fonts/inter-jetbrainsmono-42cab1ee.css' rel='stylesheet'>")
     P("<style>%s</style></head><body><div class='wrap'>" % CSS)
     P("<nav class='topnav'><a href='./'>← What the Papers Actually Say</a><a href='/'>Sentient Systems</a></nav>")
     P("<header class='hero'><div class='mark'>🪒</div><h1>The Razor</h1>")

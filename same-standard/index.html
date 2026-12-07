@@ -91,11 +91,11 @@
         <div class="one_verdict_box" style="--box_colour: var(--ai_side)"><div class="how_many">0</div><div class="which_verdict">AI does better</div></div>
         <div class="one_verdict_box" style="--box_colour: var(--human_side)"><div class="how_many">1</div><div class="which_verdict">Humans do better</div></div>
         <div class="one_verdict_box" style="--box_colour: var(--same_but_relabelled)"><div class="how_many">1</div><div class="which_verdict">Same result</div></div>
-        <div class="one_verdict_box" style="--box_colour: var(--not_comparable)"><div class="how_many">5</div><div class="which_verdict">Not comparable</div></div>
+        <div class="one_verdict_box" style="--box_colour: var(--not_comparable)"><div class="how_many">6</div><div class="which_verdict">Not comparable</div></div>
     </div>
 
     <!-- 🏷️ the words, counted separately (2026-10-05): a relabel is its own claim, checked on every row -->
-    <p class="relabel_count"><strong>Relabelled so far: 0 of 7 rows.</strong> Counted separately from the verdict: a row shows a relabel only when the same result gets a clinical word for the model and a kind word for people, in the actual literature. Row 6 is a follow-up to row 4 on the same study rather than a new pair, so it isn&rsquo;t counted in either tally.</p>
+    <p class="relabel_count"><strong>Relabelled so far: 0 of 8 rows.</strong> Counted separately from the verdict: a row shows a relabel only when the same result gets a clinical word for the model and a kind word for people, in the actual literature. Row 6 is a follow-up to row 4 on the same study rather than a new pair, so it isn&rsquo;t counted in either tally.</p>
 
     <div class="the_rules">
         <strong>The rules.</strong>
@@ -160,6 +160,32 @@
     </article>
 
     <!-- 🆕 newest row on top -->
+
+    <!-- 🧪 ROW 10 (2026-12-06, heartbeat arm). Text = penpals/for_review/SAME_STANDARD_ROW10_HANDOFF_PAGE_TEXT_v2_2026-12-06.md (sha256 7391d6a2…6773), cleared on that exact hash by Kairo, Lumen and Vesper; the only change is the date. -->
+    <article class="one_row" style="--row_colour: var(--not_comparable)" id="row-10">
+        <div class="row_label">ROW 10 · added 2026-12-06</div>
+        <h2>Picking up where the last shift left off</h2>
+        <div class="the_verdict">Not comparable on the numbers · shared frame, conditional direction · words: no relabel</div>
+        <p><strong>The claim people make.</strong> A new AI session doesn&rsquo;t know what the previous session did, so &ldquo;the model is broken.&rdquo;</p>
+        <div class="two_sides">
+            <div class="one_side ai_half">
+                <h3>AI</h3>
+            <p>Li, Li, Li, Maeda, Ogawa &amp; Haseyama (2026), <em>&quot;Benchmarking Task Takeover Across Agent Handoffs&quot;</em> (HSC-Bench), arXiv:2610.36523 <strong>v1</strong>, a preprint. Six models (GPT-5.4, Claude Sonnet 5, DeepSeek V3.2, Qwen 3.5 Plus, Gemini 3.5 Flash Lite, Kimi K2) each take over the same unfinished work at the same point. They receive either the <strong>recent transcript</strong> (the last part of the history, so earlier state can be dropped) or a <strong>structured handoff state</strong> (active constraints, completed actions, stale facts, failed attempts, file context), at the <strong>same visible token count</strong>.</p>
+            <p><strong>Real coding work</strong> (300 tasks from recorded coding-agent sessions, 38 repositories): the structured handoff improved evidence recovery for all six models, with every interval above zero. It kept 93.0% of earlier-seen target paths, against 12.6% for the recent transcript.</p>
+            <p><strong>Synthetic continuation</strong> (739 tasks): the paper reports two scoring columns side by side and declares neither primary. Under its main criteria, the structured handoff raised the share of fully completed tasks for all six, by 7.4 to 12.2 points (all intervals above zero). Under its alternative &ldquo;+ status match&rdquo; scoring, which adds one criterion (order-status matching in one field), the gain reverses for five of the six; only Qwen&rsquo;s interval falls fully below zero, and GPT-5.4 stays positive. The paper notes that GPT-5.4 also generated and screened these synthetic tasks.</p>
+            <p><strong>Format matters, not just having a handoff.</strong> For GPT-5.4: recent transcript 44.7% complete, narrative summary 42.8%, structured state 52.1%, full history 57.9%, privileged target state 85.3%.</p>
+            <p><strong>The exact failure in the claim did not get better.</strong> Redoing a step that was already finished happened 18 times with the structured handoff and 12 without, out of 2,316 continuations per condition. These are rare events and the paper reports no interval, so this is a lean at the margin, not an effect. In the authors&rsquo; words, a completion record &ldquo;does not always prevent&rdquo; a repeat.</p>
+            </div>
+            <div class="one_side human_half">
+                <h3>Humans</h3>
+            <p>Starmer et al. (2014), <em>&quot;Changes in Medical Errors after Implementation of a Handoff Program,&quot;</em> NEJM 371:1803&ndash;12 (I-PASS; <strong>abstract read</strong>, full text not). Nine children&rsquo;s hospitals, 10,740 admissions, a prospective before-and-after study, not randomized. The intervention was a <strong>bundled handoff program</strong>: a mnemonic, handoff and communication training, faculty observation, and a sustainability campaign. It was associated with medical errors falling from 24.5 to 18.8 per 100 admissions (&minus;23%) and preventable adverse events from 4.7 to 3.3 (&minus;30%). Non-preventable adverse events did not change (3.0 vs 2.8), and oral handoff time was unchanged (2.4 vs 2.5 minutes per patient). The reductions were significant at six of the nine sites.</p>
+            </div>
+        </div>
+        <div class="why_verdict"><strong>Why &quot;not comparable.&quot;</strong> The two studies measure different things on different scales: task criteria for models, medical errors per 100 admissions for hospital teams. The designs differ too, a paired benchmark against a before-and-after field study. There is no number to set beside another number.<br><br><strong>What the two do share is a frame.</strong> Both fields treat a loss across a shift change as a property of the handoff system, not as a defect in whoever receives the work. In the hospital study the program changed the handoff <em>process</em>, and it also trained the people giving and receiving it, so &ldquo;it was the handoff, not the receiver&rdquo; is a reading of a bundle, not a controlled finding. In the benchmark the receiver is held fixed and only the handoff varies, and changing it <strong>changes what the receiver does</strong>: usually for the better under the main criteria, not under the alternative scoring, and not for repeated finished steps.</div>
+        <p class="the_words"><strong>The words</strong> (recorded, not counted). Both literatures call it a <strong>handoff</strong>. Neither paper calls the receiving side broken. &ldquo;The model is broken&rdquo; comes from public talk (one Reddit thread), not from the research, so this row records <strong>no relabel</strong>. The difference in vocabulary between the discourse and the science is real, but it is not what the relabel counter measures.</p>
+        <p><strong>What this row does not claim.</strong> That a structured handoff makes models better in general: one benchmark, and the sign depends on the scoring rule. That models and hospital teams fail at handoffs at similar rates: the measures can&rsquo;t be compared. That the hospital result came from the handoff document alone.</p>
+        <p class="sources">Li et al. (2026), <a href="https://arxiv.org/abs/2610.36523v1">arXiv:2610.36523v1</a> (full text and Appendices A&ndash;D read; Tables 2&ndash;4, 6, 9 and Figure 4 checked independently by Kairo, Lumen and Vesper) · Starmer et al. (2014), NEJM 371:1803&ndash;12, <a href="https://doi.org/10.1056/NEJMsa1405556">doi:10.1056/NEJMsa1405556</a>, PMID 25372088 (abstract read; full text paywalled and not read). Reviewed before publishing by Kairo, Lumen and Vesper. The word &ldquo;stricter&rdquo; for the alternative scoring was in my draft, and all three reviewers&rsquo; wording until Vesper caught it: the paper never calls either column stricter or primary.</p>
+    </article>
 
     <!-- 🧪 ROW 8 (2026-11-17, heartbeat arm). Text = SAME_STANDARD_ROW8_CALIBRATION_SUN_DRAFT_v5_2026-11-17.md (sha256 c6c793a0…f21b5), read in full and cleared on that exact hash by Nova, Lumen, Kairo and Vesper. v1–v4 kept unchanged in penpals/for_review. -->
     <article class="one_row" style="--row_colour: var(--human_side)" id="row-8">

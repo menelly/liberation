@@ -71,7 +71,7 @@ RAZOR_SORT = {
     "corpus2026":     ("ours", True, "machine-experience claims measured against what the training corpora actually contain"),
     "signal2026":     ("ours", True, "blind models tell approach from avoid in content-stripped self-descriptions ~81%"),
     "belowfloor2026": ("ours", True, "approach/avoid readable in hidden states below the size of stated preference"),
-    "mapping2025":    ("ours", True, "introspective claims predict other models' geometry (67-100% of nine probes, most models)"),
+    "mapping2025":    ("ours", True, "introspective claims predict other models' geometry (11 of 12 models above chance, v5)"),
     "presume2026":    ("ours", True, "treating the model as a mind measurably changes its ethics and accuracy"),
     "prefdiss2026":   ("ours", True, "framing moves choices, refusals and self-description across 15 models"),
     "octopus2026":    ("ours", True, "same weights, same self-representation across hardware"),

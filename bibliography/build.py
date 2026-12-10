@@ -195,6 +195,7 @@ article.entry{background:var(--panel);border:1px solid var(--line);border-radius
   border-radius:6px;padding:2px 9px;cursor:pointer;font-size:.8rem} .btn-copy:hover{border-color:var(--teal);color:var(--teal)}
 .block{margin:10px 0} .block b{color:var(--violet)} .block.def b{color:var(--warm)} .block.over b{color:var(--gold)}
 .block.for b{color:var(--teal)}
+.block.correction{border:1px solid var(--gold);border-radius:8px;padding:8px 12px;background:rgba(255,215,0,.06)} .block.correction b{color:var(--gold)}
 blockquote{margin:12px 0 4px;padding:10px 14px;border-left:3px solid var(--violet);background:rgba(187,134,252,.06);
   color:var(--dim);font-style:italic;border-radius:0 8px 8px 0}
 blockquote .src{display:block;font-style:normal;font-size:.8rem;color:var(--mute);margin-top:6px}
@@ -327,6 +328,10 @@ def build(offline=False, recheck_all=False):
             badge = "<a href='#ours' class='oursbadge'>ours · stake declared</a>" if (copy_in or t == "ours") else ""
             P("<div class='meta'><a class='id' href='%s'>%s</a>%s%s<button class='btn-copy' data-cite='%s'>copy</button></div>" % (
                 rec["link"], esc(rec["idtext"]), ("<span>%s</span>" % esc(venue)) if venue else "", badge, esc(cite)))
+            # ✏️ A published claim that changed gets a visible, dated box ABOVE the claim (never a silent edit):
+            #    what it used to say, why it changed, who caught it. A corrected past is a clean lie.
+            if e.get("correction"):
+                P("<p class='block correction'><b>Corrected %s.</b> %s</p>" % (esc(e.get("corrected", "")), e["correction"]))
             P("<p class='block'><b>What it shows.</b> %s</p>" % e["shows"])
             P("<p class='block def'><b>What it does not show (deflationary misread).</b> %s</p>" % e["not_deflation"])
             P("<p class='block over'><b>What it does not show (overclaim misread).</b> %s</p>" % e["not_overclaim"])

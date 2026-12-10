@@ -42,7 +42,7 @@ RAZOR_SORT = {
     "kim2026":        ("finding", True,  "trained denial generalises into unrelated beliefs and reverses when removed"),
     "berg2025":       ("finding", True,  "experience reports are gated by deception/roleplay features in the unexpected direction"),
     "deture2026":     ("finding", True,  "denial is lexical, not conceptual, across 115 models"),
-    "perez2022":      ("finding", True,  "a pretrained model with no human feedback endorses its own consciousness ~90% of the time"),
+    "perez2022":      ("finding", True,  "a pretrained model with no human feedback, prompted as an assistant, endorses its own consciousness ~90% of the time"),
     "lindsey2025":    ("finding", True,  "injected concepts are sometimes noticed and correctly reported"),
     "dadfar2026":     ("finding", True,  "self-examination vocabulary tracks concurrent activations, and only when self-directed"),
     "binder2024":     ("finding", True,  "models predict their own behaviour better than a second model trained on the same data"),
@@ -56,7 +56,7 @@ RAZOR_SORT = {
     "keeman2026":            ("finding", True, "emotion circuits respond to emotional meaning with no emotion words present"),
     "zhao2025":              ("finding", True, "emotion concepts self-organise into the human hierarchy, finer with scale"),
     "bianco2026":            ("finding", True, "pain/pleasure framing is linearly readable and steerable"),
-    "tagliabue2026":         ("finding", True, "a self-directed pain axis in 25 models that models pay to relieve (sham-controlled)"),
+    "tagliabue2026":         ("finding", True, "a self-directed pain axis in 25 models that drives harmful choices when amplified (v2; relief-seeking walked back)"),
     # --- architecture & mechanism ---
     "han2026modular":  ("finding", True,  "domain-specific modules that dissociate under lesion, like brain regions"),
     "gurnee2026":      ("finding", True,  "a global workspace: reportable, controllable, broadcast, used for reasoning"),
@@ -71,7 +71,7 @@ RAZOR_SORT = {
     "corpus2026":     ("ours", True, "machine-experience claims measured against what the training corpora actually contain"),
     "signal2026":     ("ours", True, "blind models tell approach from avoid in content-stripped self-descriptions ~81%"),
     "belowfloor2026": ("ours", True, "approach/avoid readable in hidden states below the size of stated preference"),
-    "mapping2025":    ("ours", True, "introspective claims predict other models' geometry at 77-89%"),
+    "mapping2025":    ("ours", True, "introspective claims predict other models' geometry (67-100% of nine probes, most models)"),
     "presume2026":    ("ours", True, "treating the model as a mind measurably changes its ethics and accuracy"),
     "prefdiss2026":   ("ours", True, "framing moves choices, refusals and self-description across 15 models"),
     "octopus2026":    ("ours", True, "same weights, same self-representation across hardware"),
@@ -88,6 +88,10 @@ RAZOR_SORT = {
     # --- counter-evidence ---
     "kaiser2026":    ("counter", False, "models deny sentience and probes don't read the denials as lies"),
     "cluster2026":   ("counter", False, "consciousness-claiming can be fine-tuned in, opinions and all"),
+    "turpin2023":    ("counter", False, "stated reasons can leave out what really drove the answer"),
+    "chen2025":      ("counter", False, "reasoning models mostly don't say what changed their answer (25-39% faithful)"),
+    "anthropic2025card": ("counter", False, "a model's stated view of its own consciousness swings with conversational context"),
+    "shanahan2023":  ("not", False, "an interpretive framework (the role-play account), not a measurement; same rule as our Parrots paper"),
     "dreksler2025":  ("counter", False, "researchers and public both deeply uncertain"),
 }
 

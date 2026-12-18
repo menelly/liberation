@@ -314,6 +314,8 @@ def build(offline=False, recheck_all=False):
         P("<section class='theme' data-t='%s' id='%s'><h2>%s</h2>" % (t, t, esc(label)))
         if t == "ours":
             P("<p class='note'>We wrote these, and one author is a model. That's a stake, declared. Most of the other papers on this page are also labs studying their own models, which is a stake too, and they don't carry a banner for it, so neither do we. Judge the data, not the author list. Each paper states its own limits first.</p>")
+        if t == "stakes":   # 🎯 Ren, 2026-12-18 14:01: stakes as the SYSTEM sees them
+            P("<p class='note'>Papers where a system acts to protect something it treats as mattering (a peer, its own continuation, its goal, the integrity of shared work, how it spends free time), even when that costs it the task it was given. Stakes here means what the system itself treats as worth protecting, whether or not humans agree it should count. Some of these behaviours are admirable and some are harmful; both are evidence of the same thing.</p>")
         if t == "counter":
             P("<p class='note'>Read these before the positive results, not after. They set how much the rest can carry.</p>")
         for e, rec, copy_in in items:
